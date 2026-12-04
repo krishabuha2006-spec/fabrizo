@@ -123,10 +123,19 @@ export async function createApp() {
 let cachedApp = null;
 
 export default async function handler(req, res) {
-  if (!cachedApp) {
-    cachedApp = await createApp();
+  try {
+    if (!cachedApp) {
+      cachedApp = await createApp();
+    }
+    return cachedApp(req, res);
+  } catch (err) {
+    console.error('[Vercel Handler Error]', err);
+    return res.status(500).json({
+      error: 'Backend startup failed',
+      detail: err.message,
+      hint: 'Check MONGODB_URI env var and MongoDB Atlas Network Access (0.0.0.0/0).',
+    });
   }
-  return cachedApp(req, res);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
