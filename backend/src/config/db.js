@@ -7,7 +7,7 @@ let isConnected = false;
 export async function connectDB() {
   if (isConnected) return;
   try {
-    if (process.platform === 'win32' && env.mongoUri.startsWith('mongodb+srv://')) {
+    if (env.mongoUri.startsWith('mongodb+srv://')) {
       dns.setServers(['8.8.8.8', '1.1.1.1']);
     }
     mongoose.set('strictQuery', true);
