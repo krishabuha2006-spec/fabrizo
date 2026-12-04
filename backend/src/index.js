@@ -41,7 +41,19 @@ export async function createApp() {
   );
   app.use(
     cors({
-      origin: env.isProd ? [env.siteUrl, env.clientUrl] : [env.clientUrl, 'http://localhost:3000', 'http://127.0.0.1:3000'],
+      origin: (origin, cb) => {
+        if (!origin) return cb(null, true);
+        const allowed = [
+          env.siteUrl,
+          env.clientUrl,
+          'http://localhost:3000',
+          'http://127.0.0.1:3000',
+        ];
+        if (allowed.includes(origin) || /\.vercel\.app$/.test(origin)) {
+          return cb(null, true);
+        }
+        return cb(null, false);
+      },
       credentials: true,
     })
   );
@@ -106,6 +118,15 @@ export async function createApp() {
   });
 
   return app;
+}
+
+let cachedApp = null;
+
+export default async function handler(req, res) {
+  if (!cachedApp) {
+    cachedApp = await createApp();
+  }
+  return cachedApp(req, res);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

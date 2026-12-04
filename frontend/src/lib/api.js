@@ -1,4 +1,9 @@
-const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:5000';
+const BACKEND_URL = (
+  process.env.BACKEND_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://backend-beta-lake-38.vercel.app'
+    : 'http://127.0.0.1:5000')
+).replace(/\/$/, '');
 
 export const DEFAULT_COMPANY = {
   name: 'Aadishiv Fabrizo',
