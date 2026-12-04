@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-maroon: #7C2D37;
+  --color-maroon-deep: #4F1020;
+  --color-maroon-darker: #390B17;
+  --color-maroon-ink: #240710;
+  --color-gold-light: #F6E6A6;
+  --color-gold: #F2D675;
+  --color-gold-mid: #D4A62A;
+  --color-gold-dark: #A47A14;
+  --color-tilak: #E8101A;
+  --color-silk: #FBF5F0;
+  --color-linen: #F1E7DD;
+  --color-body: #2A171B;
+  --color-muted: #6E5A5E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FBF5F0;
+    color: #2A171B;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+.bg-gold-gradient {
+  background-image: linear-gradient(115deg, #A47A14, #F2D675 38%, #D4A62A 62%, #F6E6A6);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fabricWave {
+  0%, 100% { transform: translateY(0) skewY(-1deg); }
+  50% { transform: translateY(-12px) skewY(1.2deg); }
+}
+
+.fabric-wave {
+  animation: fabricWave 9s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-15deg); }
+  100% { transform: translateX(220%) skewX(-15deg); }
+}
+
+.shimmer-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(246, 230, 166, 0.35), transparent);
+  transform: translateX(-120%) skewX(-15deg);
+  pointer-events: none;
+}
+
+.shimmer-hover:hover::after {
+  animation: shimmerSweep 0.85s cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .fabric-wave {
+    animation: none !important;
+  }
+  .shimmer-hover:hover::after {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}
