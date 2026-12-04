@@ -46,6 +46,7 @@ export async function createApp() {
         const allowed = [
           env.siteUrl,
           env.clientUrl,
+          'https://fabrizo.vercel.app',
           'http://localhost:3000',
           'http://127.0.0.1:3000',
         ];
@@ -123,19 +124,10 @@ export async function createApp() {
 let cachedApp = null;
 
 export default async function handler(req, res) {
-  try {
-    if (!cachedApp) {
-      cachedApp = await createApp();
-    }
-    return cachedApp(req, res);
-  } catch (err) {
-    console.error('[Vercel Handler Error]', err);
-    return res.status(500).json({
-      error: 'Backend startup failed',
-      detail: err.message,
-      hint: 'Check MONGODB_URI env var and MongoDB Atlas Network Access (0.0.0.0/0).',
-    });
+  if (!cachedApp) {
+    cachedApp = await createApp();
   }
+  return cachedApp(req, res);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
