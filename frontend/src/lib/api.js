@@ -1,7 +1,7 @@
 const BACKEND_URL = (
   process.env.BACKEND_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://backend-beta-lake-38.vercel.app'
+    ? 'https://fabrizo-backend.vercel.app'
     : 'http://127.0.0.1:5000')
 ).replace(/\/$/, '');
 
@@ -19,7 +19,10 @@ export const DEFAULT_COMPANY = {
 
 async function safeFetchJson(path, fallback) {
   try {
-    const res = await fetch(`${BACKEND_URL}${path}`, { cache: 'no-store' });
+    const res = await fetch(`${BACKEND_URL}${path}`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(4000),
+    });
     if (!res.ok) return fallback;
     return await res.json();
   } catch {
@@ -39,7 +42,7 @@ export async function fetchInitialSiteData() {
 
   return {
     company: cfg?.company || DEFAULT_COMPANY,
-    siteUrl: cfg?.siteUrl || 'http://localhost:3000',
+    siteUrl: cfg?.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://fabrizo.vercel.app',
     categories: Array.isArray(categories) ? categories : [],
     products: Array.isArray(products) ? products : [],
     blogs: Array.isArray(blogs) ? blogs : [],

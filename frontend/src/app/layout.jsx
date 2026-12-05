@@ -5,8 +5,17 @@ import Providers from '../components/Providers.jsx';
 
 export const dynamic = 'force-dynamic';
 
+function getSafeMetadataBase() {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://fabrizo.vercel.app';
+  try {
+    return new URL(raw.startsWith('http') ? raw : `https://${raw}`);
+  } catch {
+    return new URL('https://fabrizo.vercel.app');
+  }
+}
+
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'http://localhost:3000'),
+  metadataBase: getSafeMetadataBase(),
   title: {
     default: 'Aadishiv Fabrizo',
     template: '%s | Aadishiv Fabrizo',

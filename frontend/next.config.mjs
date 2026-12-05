@@ -1,17 +1,12 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const backendUrl = (
   process.env.BACKEND_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://backend-beta-lake-38.vercel.app'
+    ? 'https://fabrizo-backend.vercel.app'
     : 'http://127.0.0.1:5000')
 ).replace(/\/$/, '');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingRoot: __dirname,
   images: {
     unoptimized: true,
   },

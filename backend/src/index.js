@@ -75,7 +75,15 @@ export async function createApp() {
     })
   );
 
-  // Health check
+  // Root & Health check
+  app.get('/', (_req, res) => {
+    res.json({
+      ok: true,
+      service: `${env.company.name} API`,
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({
       ok: true,
