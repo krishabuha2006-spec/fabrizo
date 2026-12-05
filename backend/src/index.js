@@ -88,6 +88,7 @@ export async function createApp() {
     res.json({
       ok: true,
       dbConnected: mongoose.connection.readyState === 1,
+      mongoUriConfigured: Boolean(process.env.MONGODB_URI),
       env: env.nodeEnv,
       company: env.company.name,
     });
