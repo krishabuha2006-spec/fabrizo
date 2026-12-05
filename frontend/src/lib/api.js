@@ -1,7 +1,7 @@
 const BACKEND_URL = (
   process.env.BACKEND_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://fabrizo-backend.vercel.app'
+    ? 'https://fabrizo-ukwz.vercel.app'
     : 'http://127.0.0.1:5000')
 ).replace(/\/$/, '');
 
