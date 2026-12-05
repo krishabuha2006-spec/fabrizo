@@ -46,6 +46,7 @@ export async function createApp() {
         const allowed = [
           env.siteUrl,
           env.clientUrl,
+          'https://fabrizo-frontend.vercel.app',
           'https://fabrizo.vercel.app',
           'http://localhost:3000',
           'http://127.0.0.1:3000',

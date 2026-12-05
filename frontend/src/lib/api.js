@@ -42,7 +42,8 @@ export async function fetchInitialSiteData() {
 
   return {
     company: cfg?.company || DEFAULT_COMPANY,
-    siteUrl: cfg?.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://fabrizo.vercel.app',
+    siteUrl:
+      cfg?.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://fabrizo-frontend.vercel.app',
     categories: Array.isArray(categories) ? categories : [],
     products: Array.isArray(products) ? products : [],
     blogs: Array.isArray(blogs) ? blogs : [],

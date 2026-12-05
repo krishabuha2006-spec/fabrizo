@@ -6,11 +6,14 @@ import Providers from '../components/Providers.jsx';
 export const dynamic = 'force-dynamic';
 
 function getSafeMetadataBase() {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://fabrizo.vercel.app';
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.SITE_URL ||
+    'https://fabrizo-frontend.vercel.app';
   try {
     return new URL(raw.startsWith('http') ? raw : `https://${raw}`);
   } catch {
-    return new URL('https://fabrizo.vercel.app');
+    return new URL('https://fabrizo-frontend.vercel.app');
   }
 }
 
