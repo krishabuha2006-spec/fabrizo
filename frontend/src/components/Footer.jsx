@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -20,14 +20,14 @@ export default function Footer() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div>
-              <h3 className="font-serif text-xl font-bold text-white leading-tight inline-flex items-start gap-0.5">
+            <div className="min-w-0">
+              <h3 className="font-serif text-xl font-bold text-white leading-tight flex items-start gap-0.5 whitespace-nowrap">
                 <span>{data.company.name}</span>
                 <sup className="text-[9px] font-sans font-bold tracking-normal text-[#E9C86B] mt-0.5">
                   TM
                 </sup>
               </h3>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-[#E9C86B]">
+              <span className="block text-[10px] uppercase tracking-[0.18em] text-[#E9C86B] mt-1">
                 Textile Raw Materials
               </span>
             </div>
