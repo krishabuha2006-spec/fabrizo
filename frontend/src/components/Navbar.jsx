@@ -146,8 +146,11 @@ export default function Navbar() {
               />
             </div>
             <div>
-              <div className="font-serif text-xl font-bold leading-none tracking-tight text-[#4F1020]">
-                {data.company.name}
+              <div className="font-serif text-xl font-bold leading-none tracking-tight text-[#4F1020] inline-flex items-start gap-0.5">
+                <span>{data.company.name}</span>
+                <sup className="text-[9px] font-sans font-bold tracking-normal text-[#A47A14] mt-0.5">
+                  TM
+                </sup>
               </div>
               <div className="text-[10px] uppercase tracking-[0.2em] text-[#A47A14] font-bold mt-1">
                 Grey &amp; Dyed Textiles

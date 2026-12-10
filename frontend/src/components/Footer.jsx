@@ -21,8 +21,11 @@ export default function Footer() {
               />
             </div>
             <div>
-              <h3 className="font-serif text-xl font-bold text-white leading-tight">
-                {data.company.name}
+              <h3 className="font-serif text-xl font-bold text-white leading-tight inline-flex items-start gap-0.5">
+                <span>{data.company.name}</span>
+                <sup className="text-[9px] font-sans font-bold tracking-normal text-[#E9C86B] mt-0.5">
+                  TM
+                </sup>
               </h3>
               <span className="text-[10px] uppercase tracking-[0.18em] text-[#E9C86B]">
                 Textile Raw Materials

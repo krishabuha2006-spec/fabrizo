@@ -78,7 +78,7 @@ export default function Preloader() {
             transition={{ delay: 0.25, duration: 0.45 }}
             className="mt-4 font-serif text-lg tracking-[0.2em] uppercase text-[#F2D675]"
           >
-            Aadishiv Fabrizo
+            Aadishiv Fabrizo<sup className="text-[10px] font-sans font-bold tracking-normal ml-0.5">TM</sup>
           </motion.p>
         </motion.div>
       )}

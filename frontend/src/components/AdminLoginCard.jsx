@@ -58,7 +58,8 @@ export default function AdminLoginCard({ onSuccess }) {
             />
           </div>
           <h1 className="font-serif text-2xl font-bold text-white">
-            {data.company.name} Console
+            {data.company.name}
+            <sup className="text-[10px] font-sans font-bold text-[#F2D675] ml-0.5">TM</sup> Console
           </h1>
           <p className="text-xs text-[#F6E6A6]/90 mt-1 flex items-center justify-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#F2D675]" />

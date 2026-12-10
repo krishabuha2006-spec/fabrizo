@@ -285,7 +285,10 @@ export default function AdminPage() {
           <img src="/images/logo-mark.png" alt={data.company.name} className="w-full h-full object-cover" />
         </div>
         <div className="min-w-0">
-          <div className="font-serif text-base font-bold text-white truncate">{data.company.name}</div>
+          <div className="font-serif text-base font-bold text-white truncate">
+            {data.company.name}
+            <sup className="text-[9px] font-sans font-bold text-[#F2D675] ml-0.5">TM</sup>
+          </div>
           <div className="text-[10px] uppercase tracking-[0.18em] text-[#F2D675]">Trade Console</div>
         </div>
       </div>
